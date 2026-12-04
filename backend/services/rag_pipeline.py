@@ -20,7 +20,7 @@ def generate_answer(question):
             "answer": "I couldn't find relevant information in the uploaded documents.",
             "sources": []
         }
-
+    
     context = ""
 
     for chunk in retrieved_chunks:

@@ -6,7 +6,6 @@ collection = client.get_or_create_collection(
     name="document_knowledge"
 )
 
-
 def store_chunks(chunks, embeddings, document_name):
 
     ids = []
@@ -30,3 +29,14 @@ def store_chunks(chunks, embeddings, document_name):
     )
 
     print(f"{len(chunks)} chunks stored successfully!")
+
+    print("Total stored chunks:", collection.count())
+
+def clear_collection():
+
+    all_ids = collection.get()["ids"]
+
+    if all_ids:
+        collection.delete(ids=all_ids)
+
+    print("Previous documents cleared from vector database!")
